@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Valley × ATOM</title>
+<style>
+  :root{
+    --bg:#000; --panel:#1d1d1f; --text:#fff; --muted:rgba(255,255,255,.82);
+    --blue:#fff; --grad:none;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+    overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  main{height:100vh;overflow-y:scroll;scroll-snap-type:y mandatory}
+  section.slide{position:relative;height:100vh;scroll-snap-align:start;overflow:hidden;display:flex;align-items:flex-end}
+  .bg,.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transform:scale(1.04)}
+  .slide .bg{animation:kenburns 24s ease-in-out infinite alternate}
+  @keyframes kenburns{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.12) translateY(-1.5%)}}
+  .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,.85) 100%)}
+  .shade.left{background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.05) 75%),linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.5))}
+  .content{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:0 64px 72px}
+  .content.side{align-self:center;padding-bottom:0;max-width:1400px}
+  .content.side .inner{max-width:560px}
+  .tag{display:inline-block;font-size:15px;font-weight:600;letter-spacing:-.01em;color:#fff;
+    background:rgba(255,255,255,.14);padding:8px 18px;border-radius:980px;margin-bottom:20px;backdrop-filter:blur(10px)}
+  .tag.cy{color:#fff;background:rgba(255,255,255,.14)}
+  h1{font-size:clamp(48px,6.8vw,104px);line-height:1.03;font-weight:700;letter-spacing:-.025em}
+  h2{font-size:clamp(36px,4.6vw,68px);line-height:1.06;font-weight:700;letter-spacing:-.022em;margin-bottom:16px}
+  .grad{color:#fff}
+  p.lead{font-size:clamp(17px,1.5vw,21px);line-height:1.5;font-weight:400;letter-spacing:.007em;color:var(--muted);max-width:720px;margin-top:12px}
+  p.lead b{color:var(--text);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip{font-size:14px;letter-spacing:-.01em;padding:10px 18px;border-radius:980px;background:rgba(255,255,255,.1);backdrop-filter:blur(14px);color:var(--muted)}
+  .chip b{color:var(--text);font-weight:600}
+  .stats{display:flex;flex-wrap:wrap;gap:38px;margin-top:34px}
+  .stat .n{font-size:clamp(32px,3.6vw,56px);font-weight:700;letter-spacing:-.02em;color:#fff}
+  .stat .n.c{color:#fff}
+  .stat .l{font-size:14px;letter-spacing:-.01em;color:var(--muted);margin-top:4px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  .card{border-radius:28px;padding:24px;background:rgba(29,29,31,.78);backdrop-filter:blur(18px)}
+  .card h3{font-size:17px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px;color:var(--text)}
+  .card h3.c{color:var(--blue)}
+  .card p{font-size:14px;line-height:1.5;letter-spacing:-.005em;color:var(--muted)}
+  .num{position:absolute;top:42px;right:64px;z-index:2;font-size:13px;font-weight:500;letter-spacing:.02em;color:rgba(245,245,247,.45)}
+  nav#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:10px}
+  nav#dots a{width:8px;height:8px;border-radius:50%;background:rgba(245,245,247,.25);display:block;transition:.25s}
+  nav#dots a.active{background:#f5f5f7;transform:scale(1.4)}
+  .scrollhint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;font-size:13px;font-weight:500;letter-spacing:-.01em;color:rgba(245,245,247,.55);animation:bounce 2.2s infinite}
+  @keyframes bounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.28,.11,.32,1),transform .9s cubic-bezier(.28,.11,.32,1)}
+  .visible .reveal{opacity:1;transform:none}
+  .visible .reveal.d1{transition-delay:.12s}.visible .reveal.d2{transition-delay:.26s}
+  .visible .reveal.d3{transition-delay:.4s}.visible .reveal.d4{transition-delay:.55s}
+  .divider .content{align-self:center;text-align:center;padding-bottom:0}
+  .divider h1{font-size:clamp(44px,6.4vw,96px)}
+  .brandbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 32px;background:linear-gradient(180deg,rgba(0,0,0,.72),transparent);pointer-events:none}
+  .brandbar .b{font-weight:600;letter-spacing:-.01em;font-size:15px;color:#fff}
+  .brandbar .b span{color:#fff}
+  .brandbar .r{font-size:12px;letter-spacing:-.01em;color:rgba(245,245,247,.5)}
+  @media(max-width:900px){.cards{grid-template-columns:1fr}.content{padding:0 26px 60px}.num{right:26px}}
+</style>
+</head>
+<body>
+<div class="brandbar"><div class="b">Green Valley <span>× ATOM</span></div><div class="r">Кинопрезентация · IT-кластер · 2026</div></div>
+<nav id="dots"></nav>
+<main id="main">
+
+<!-- 01 HERO -->
+<section class="slide" id="s1">
+  <video class="bgv" src="assets/video/v_hero.mp4" autoplay muted loop playsinline></video>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag reveal">Зелёная Гавань · Беларусь</div>
+    <h1 class="reveal d1">Green Valley.<br><span class="grad">Завод интеллектуальной собственности.</span></h1>
+    <p class="lead reveal d2">Не офисы. Не квадратные метры. Экосистема, в которой люди живут, работают, кайфуют — и производят IP, которое невозможно остановить санкциями.</p>
+    <div class="stats reveal d3">
+      <div class="stat"><div class="n">200 000</div><div class="l">м² инфраструктуры</div></div>
+      <div class="stat"><div class="n c">10–15 тыс.</div><div class="l">резидентов</div></div>
+      <div class="stat"><div class="n">5 лет</div><div class="l">до полной готовности</div></div>
+    </div>
+  </div>
+  <div class="scrollhint">Листай вниз</div>
+  <div class="num">01 / 24</div>
+</section>
+
+<!-- 02 EVOLUTION -->
+<section class="slide" id="s2">
+  <img class="bg" src="assets/img/evolution.png" alt="">
+  <div class="shade left"></div>
+  <div class="content side"><div class="inner">
+    <div class="tag cy reveal">Эволюция экосистемы</div>
+    <h2 class="reveal d1">От блокчейн-спорта <span class="grad">к ATOM.</span></h2>
+    <p class="lead reveal d2">Ставка на повышение: удваиваемся, утраиваемся, растём. Быстрее всего капитализация растёт не стройкой с нуля, а поглощением сильных недооценённых команд.</p>
+    <div class="chips reveal d3">
+      <div class="chip"><b>2023</b> · блокчейн-спорт</div>
+      <div class="chip"><b>2024–25</b> · Artek, Jiggle, компании</div>
+      <div class="chip"><b>2026</b> · экосистема ATOM</div>
+      <div class="chip"><b>Цель</b> · ИИ в Восточной Европе = ATOM</div>
+    </div>
+  </div></div>
+  <div class="num">02 / 24</div>
+</section>
+
+<!-- 03 PHILOSOPHY -->
+<section class="slide" id="s3">
+  <img class="bg" src="assets/img/golf_nature.png" alt="">
+  <div class="shade left"></div>
+  <div class="content side"><div class="inner">
+    <div class="tag reveal">Зачем IT-кластер</div>
+    <h2 class="reveal d1">Твёрдое <span class="grad">под ногами.</span></h2>
+    <p class="lead reveal d2">Деньги в квадратные метры тащить проще, чем в IT-продукт: инвестору понятен м². Но наш м² — не «купил-продал». Это фундамент, который набирает вес, затмевающий любые риски.</p>
+    <div class="chips reveal d3">
+      <div class="chip">Приложение можно выключить. <b>Инфраструктуру — нет</b></div>
+      <div class="chip">Гольф-поля и биозаповедник <b>уже построены</b></div>
+      <div class="chip">К IPO — <b>2–2,5 года</b> строительства структуры</div>
+    </div>
+  </div></div>
+  <div class="num">03 / 24</div>
+</section>
+
+<!-- 04 MASTERPLAN -->
+<section class="slide" id="s4">
+  <video class="bgv" src="assets/video/v_night_orbit.mp4" autoplay muted loop playsinline></video>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag cy reveal">Мастерплан Зелёной Гавани</div>
+    <h2 class="reveal d1">Город, где всё <span class="grad">в одном контуре.</span></h2>
+    <div class="chips reveal d2">
+      <div class="chip"><b>A-01</b> ATOM AI House & HQ</div>
+      <div class="chip"><b>A-02</b> AI Forum, Demo & Academy</div>
+      <div class="chip"><b>E-01</b> Expo & Convention Centre</div>
+      <div class="chip"><b>R-02</b> Applied AI & R&D</div>
+      <div class="chip"><b>R-05</b> Maker & Data Fabric</div>
+      <div class="chip"><b>C-01…07</b> офисные башни</div>
+      <div class="chip"><b>S-01</b> Podium & Roof Plaza</div>
+      <div class="chip"><b>H</b> · ситихаусы, таунхаусы, отель, баня-клуб</div>
+      <div class="chip"><b>BG</b> · blue-green парки, спорт-лужайка, площадь</div>
+    </div>
+    <p class="lead reveal d3">Пять новых контуров воронки: образование · девелопмент · hardware · финтех · медицина + агро и мобильные приложения.</p>
+  </div>
+  <div class="num">04 / 24</div>
+</section>
+
+<!-- 05 SKYBRIDGES -->
+<section class="slide" id="s5">
+  <video class="bgv" src="assets/video/v_skybridge.mp4" autoplay muted loop playsinline></video>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag reveal">Фишка №1</div>
+    <h2 class="reveal d1">Стеклянные артерии <span class="grad">на уровне 9 этажа.</span></h2>
+    <p class="lead reveal d2">Под землю — минус 20–50% бюджета. Мы идём вверх: четырёхполосные стеклянные мосты между всеми зданиями. Две полосы — самокаты и сегвеи, пешеходные дорожки с траволаторами, обзорные площадки на лес и гольф-поля.</p>
+    <div class="chips reveal d3">
+      <div class="chip">Весь кластер — <b>без куртки, за минуты</b></div>
+      <div class="chip">Свысока видно движ — <b>это вдохновляет</b></div>
+      <div class="chip">Референс — <b>Сингапур, зелень на высоте</b></div>
+    </div>
+  </div>
+  <div class="num">05 / 24</div>
+</section>
+
+<!-- 06 ATRIUM -->
+<section class="slide" id="s6">
+  <img class="bg" src="assets/img/atrium.png" alt="">
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag cy reveal">Нетворкинг-ядро</div>
+    <h2 class="reveal d1">Должно быть <span class="grad">плотненько.</span></h2>
+    <p class="lead reveal d2">Нетворкинг рождает идеи. Центр притяжения: поесть, потренироваться, поплавать, конференции, читальные залы, коворкинги. Люди кучкуются — идеи скручиваются.</p>
+    <div class="stats reveal d3">
+      <div class="stat"><div class="n">24/7</div><div class="l">жизнь в ядре</div></div>
+      <div class="stat"><div class="n c">1 центр</div><div class="l">всё в пешей доступности</div></div>
+      <div class="stat"><div class="n">∞</div><div class="l">случайных коллабораций</div></div>
+    </div>
+  </div>
+  <div class="num">06 / 24</div>
+</section>
+
+<!-- 07 DATACENTER -->
+<section class="slide" id="s7">
+  <img class="bg" src="assets/img/datacenter.png" alt="">
+  <div class="shade left"></div>
+  <div class="content side"><div class="inner">
+    <div class="tag reveal">Энергия кластера</div>
+    <h2 class="reveal d1">ЦОД, который <span class="grad">греет город.</span></h2>
+    <p class="lead reveal d2">Собственный дата-центр с GPU-картами. Мощности — бесплатно стартапам за долю в IP. Тепло серверов греет бассейны, отопление и стеклянные мосты. Ничего не пропадает.</p>
+    <div class="chips reveal d3">
+      <div class="chip"><b>GPU бесплатно</b> — как гранты Google</div>
+      <div class="chip">Электричество <b>уже на площадке</b></div>
+      <div class="chip">Тепло → <b>бассейн, биодом, мосты</b></div>
+    </div>
+  </div></div>
+  <div class="num">07 / 24</div>
+</section>
+
+<!-- 08 STARTUP VILLAGE -->
+<section class="slide" id="s8">
+  <img class="bg" src="assets/img/startup_village.png" alt="">
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag cy reveal">Инкубатор нового типа</div>
+    <h2 class="reveal d1">Приезжай бесплатно — <span class="grad">создавай IP.</span></h2>
+    <p class="lead reveal d2">Крутая идея? Подписывай контракт: бесплатно живи, ешь, работай, пользуйся мощностями. Взамен — львиная доля интеллектуальной собственности. Зовём всех: белорусов, американцев, европейцев, казахов.</p>
+    <div class="cards reveal d3">
+      <div class="card"><h3>Цифровой паспорт</h3><p>Каждой команде — трекинг: сколько съел, проплавал, «напалил» аренды. Себестоимость команды видна в реальном времени.</p></div>
+      <div class="card"><h3 class="c">ИИ-агенты оценки</h3><p>Нейронки трекают еженедельные отчёты и считают потенциал роста каждой идеи. Адекватность видно за недели.</p></div>
+      <div class="card"><h3>Математика ×10</h3><p>Вложил $10–100 тыс. в команду — IP оценивается в десятки раз дороже. Двигатель evergreen-фонда.</p></div>
+    </div>
+  </div>
+  <div class="num">08 / 24</div>
+</section>
+
+<!-- 09 TOKENIZATION -->
+<section class="slide" id="s9">
+  <img class="bg" src="assets/img/token_model.png" alt="">
+  <div class="shade left"></div>
+  <div class="content side"><div class="inner">
+    <div class="tag reveal">Новая модель недвижимости</div>
+    <h2 class="reveal d1">М², который генерирует <span class="grad">не аренду, а IP.</span></h2>
+    <p class="lead reveal d2">Гибрид: токенизация квадратного метра + доля в интеллектуальной собственности, созданной на этом метре. Метр — залог инвестиции. Доход — опцион на идеи, рождённые внутри.</p>
+    <div class="chips reveal d3">
+      <div class="chip">~<b>$3 500–4 000</b> за м² на входе</div>
+      <div class="chip">Контроль — у нас, стройка — <b>за чужие деньги</b></div>
+      <div class="chip">Нет пункта в законе? <b>Впишем пункт</b></div>
+    </div>
+  </div></div>
+  <div class="num">09 / 24</div>
+</section>
+
+<!-- 10 FORUM -->
+<section class="slide" id="s10">
+  <img class="bg" src="assets/img/forum3d.png" alt="">
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag cy reveal">Точка старта</div>
+    <h2 class="reveal d1">Форум: 3D-макет <span class="grad">и старт рейза.</span></h2>
+    <p class="lead reveal d2">Физическая 3D-модель кластера в кольце digital-экранов. Коридор и два зала, десятки–сотни проектов экосистемы. Объявляем IT-кластер — credibility выходит на другой уровень: министры, дипломаты, бизнесмены.</p>
+    <div class="stats reveal d3">
+      <div class="stat"><div class="n">$500M+</div><div class="l">стартовый раунд</div></div>
+      <div class="stat"><div class="n c">100–200</div><div class="l">проектов на форуме</div></div>
+      <div class="stat"><div class="n">NY-офис</div><div class="l">собирает США → сюда</div></div>
+    </div>
+  </div>
+  <div class="num">10 / 24</div>
+</section>
+
+<!-- 11 ROADMAP -->
+<section class="slide" id="s11">
+  <img class="bg" src="assets/img/masterplan.png" alt="">
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag reveal">Роадмап</div>
+    <h2 class="reveal d1">Дорога <span class="grad">к IPO.</span></h2>
+    <div class="cards reveal d2">
+      <div class="card"><h3>Сейчас → Форум</h3><p>Презентация кластера, старт рейза, воронка проектов ×5 контуров. Нетворкинг уже идёт в соседних зданиях гавани.</p></div>
+      <div class="card"><h3 class="c">3 года</h3><p>Первые резиденты заезжают. ЦОД запущен, мосты соединяют первый контур зданий, инкубатор работает.</p></div>
+      <div class="card"><h3>5 лет</h3><p>Стройка завершена: 200 000 м², 10–15 тыс. человек. IPO с «твёрдым под ногами», перевешивающим любые риски.</p></div>
+    </div>
+  </div>
+  <div class="num">11 / 24</div>
+</section>
+
+<!-- 12 DIVIDER -->
+<section class="slide divider" id="s12">
+  <img class="bg" src="assets/img/hero_atom.png" alt="" style="filter:brightness(.35) saturate(.8)">
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag reveal">Часть II</div>
+    <h1 class="reveal d1"><span class="grad">Идеи за гранью.</span></h1>
+    <p class="lead reveal d2" style="margin-left:auto;margin-right:auto">Не базовые. Максимально ебанутые. То, что делает место магнитом лютым — чтобы каждый, кто приехал в Беларусь, обязан был это увидеть.</p>
+  </div>
+  <div class="num">12 / 24</div>
+</section>
+
+<!-- 13 SKYPADEL -->
+<section class="slide" id="s13">
+  <img class="bg" src="assets/img/skypadel.png" alt="">
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag cy reveal">Идея №1 · Sky-Padel</div>
+    <h2 class="reveal d1">Чемпионат <span class="grad">между башнями.</span></h2>
+    <p class="lead reveal d2">Стеклянный падел-корт, подвешенный на мосту на высоте 9 этажей. Лига кластера: команды стартапов рубятся над пропастью, зрители — на lounge-террасах башен. Каждый матч — вирусный контент сам по себе.</p>
+    <div class="chips reveal d3"><div class="chip">Трансляции = <b>маркетинг без бюджета</b></div><div class="chip">Финал — <b>в день демо-дня инкубатора</b></div></div>
+  </div>
+  <div class="num">13 / 24</div>
+</section>
+
+<!-- 14 KARTING -->
+<section class="slide" id="s14">
+  <video class="bgv" src="assets/video/v_karting.mp4" autoplay muted loop playsinline></video>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag reveal">Идея №2 · Картинг-артерия</div>
+    <h2 class="reveal d1">Трасса <span class="grad">сквозь здания.</span></h2>
+    <p class="lead reveal d2">Электрокартинг-трек, проезжающий насквозь через первые этажи кластера в прозрачных тоннелях. Ты пьёшь кофе в лобби — мимо проносится гонка. Гран-при Green Valley раз в квартал, телеметрия каждого заезда — в цифровом паспорте резидента.</p>
+    <div class="chips reveal d3"><div class="chip">Тихие <b>электрокарты</b> — офисы не страдают</div><div class="chip">Лидерборд вшит в <b>экосистему ATOM</b></div></div>
+  </div>
+  <div class="num">14 / 24</div>
+</section>
+
+<!-- 15 CABLECAR -->
+<section class="slide" id="s15">
+  <img class="bg" src="assets/img/cablecar.png" alt="">
+  <div class="shade left"></div>
+  <div class="content side"><div class="inner">
+    <div class="tag cy reveal">Идея №3 · Небесное кольцо</div>
+    <h2 class="reveal d1">Переговорки <span class="grad">в воздухе.</span></h2>
+    <p class="lead reveal d2">Кольцевая канатная дорога над лесом и гольф-полями. Сферические стеклянные кабины — это митинг-румы: бронируешь кабину на круг, 20 минут встречи над заповедником. Инвестор такое не забывает никогда.</p>
+    <div class="chips reveal d3"><div class="chip">Кольцо соединяет <b>кластер · гольф · озеро</b></div><div class="chip">Кабина-переговорка = <b>самый желанный слот</b></div></div>
+  </div></div>
+  <div class="num">15 / 24</div>
+</section>
+
+<!-- 16 BIODOME -->
+<section class="slide" id="s16">
+  <img class="bg" src="assets/img/biodome.png" alt="">
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag reveal">Идея №4 · Биодом</div>
+    <h2 class="reveal d1">Тропики <span class="grad">посреди зимы.</span></h2>
+    <p class="lead reveal d2">Геодезический купол, отапливаемый теплом GPU-ферм ЦОДа. Снаружи −20 и снег, внутри — пальмы, водопады, тёплая лагуна и коворкинг в джунглях. «Бали в Беларуси» — буквально: зачем лететь на зимовку, если зимовка здесь.</p>
+    <div class="chips reveal d3"><div class="chip">100% тепла — <b>вторичное, от серверов</b></div><div class="chip">Убийца главного минуса страны — <b>климата</b></div></div>
+  </div>
+  <div class="num">16 / 24</div>
+</section>
+
+<!-- 17 DRONE SHOW -->
+<section class="slide" id="s17">
+  <video class="bgv" src="assets/video/v_droneshow.mp4" autoplay muted loop playsinline></video>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag cy reveal">Идея №5 · Озеро-сцена</div>
+    <h2 class="reveal d1">Дрон-шоу <span class="grad">каждую пятницу.</span></h2>
+    <p class="lead reveal d2">Плавучая сцена-амфитеатр на озере. Тысячи дронов рисуют атом над водой — шоу управляется ИИ, обученным внутри кластера. Сюда везут хвастаться каждую делегацию: посмотри, что мы сделали.</p>
+    <div class="chips reveal d3"><div class="chip">Дроны = <b>витрина hardware-контура</b></div><div class="chip">Фестивали, демо-дни, <b>концерты мирового уровня</b></div></div>
+  </div>
+  <div class="num">17 / 24</div>
+</section>
+
+<!-- 18 AIRTAXI -->
+<section class="slide" id="s18">
+  <img class="bg" src="assets/img/airtaxi.png" alt="">
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag reveal">Идея №6 · Вертипорт</div>
+    <h2 class="reveal d1">12 минут до Минска <span class="grad">по воздуху.</span></h2>
+    <p class="lead reveal d2">eVTOL-аэротакси с крыши башни: аэропорт → Green Valley без дорог. Плюс: цифровой двойник всего парка в реальном времени, подземная роботизированная доставка и лидерборд резидентов на медиафасадах.</p>
+    <div class="chips reveal d3"><div class="chip">Аэропорт → кластер <b>без дорог</b></div><div class="chip">Вертипорт = <b>красная дорожка для инвесторов</b></div></div>
+  </div>
+  <div class="num">18 / 24</div>
+</section>
+
+<!-- 19 HOLO DEMO DAY -->
+<section class="slide" id="s19">
+  <video class="bgv" src="assets/video/v_holo.mp4" autoplay muted loop playsinline></video>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag cy reveal">Ивент №1 · Сфера</div>
+    <h2 class="reveal d1">Демо-день <span class="grad">в голограммах.</span></h2>
+    <p class="lead reveal d2">Сферическая LED-арена: стартап питчит — а его продукт крутится над сценой волюметрической голограммой. Инвестор не смотрит слайды, он ходит вокруг продукта. Финал сезона инкубатора = главное шоу страны.</p>
+    <div class="chips reveal d3"><div class="chip">Голограммы рендерит <b>собственный ЦОД</b></div><div class="chip">Токены на м² продаются <b>прямо в зале</b></div></div>
+  </div>
+  <div class="num">19 / 24</div>
+</section>
+
+<!-- 20 DRONE RACE GP -->
+<section class="slide" id="s20">
+  <video class="bgv" src="assets/video/v_dronerace.mp4" autoplay muted loop playsinline></video>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag reveal">Ивент №2 · Гран-при</div>
+    <h2 class="reveal d1">Дрон-рейсинг <span class="grad">сквозь башни.</span></h2>
+    <p class="lead reveal d2">FPV-гонки через неоновые ворота между башнями и стеклянными мостами. Пилоты — команды резидентов, дроны — hardware-контура кластера. Трансляция от первого лица — миллионы просмотров без копейки маркетинга.</p>
+    <div class="chips reveal d3"><div class="chip">Зрители — <b>на мостах и крышах</b></div><div class="chip">Кубок ATOM — <b>этап мировой лиги</b></div></div>
+  </div>
+  <div class="num">20 / 24</div>
+</section>
+
+<!-- 21 BANYA FEST -->
+<section class="slide" id="s21">
+  <video class="bgv" src="assets/video/v_banya.mp4" autoplay muted loop playsinline></video>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag cy reveal">Ивент №3 · Баня-фест</div>
+    <h2 class="reveal d1">Плавучие бани <span class="grad">на озере.</span></h2>
+    <p class="lead reveal d2">Кольцо плавучих бань с панорамным стеклом, проруби, чаны и огонь на пирсах. Зимний фестиваль: парная → прорубь → нетворкинг у костра. Баня-клуб H-10 из мастерплана превращаем в культ — «баня-дипломатию» инвестор запомнит лучше любого стейка.</p>
+    <div class="chips reveal d3"><div class="chip">Вода греется <b>теплом ЦОДа</b></div><div class="chip">Закрытые сессии — <b>сделки в парной</b></div></div>
+  </div>
+  <div class="num">21 / 24</div>
+</section>
+
+<!-- 22 SKY POOL -->
+<section class="slide" id="s22">
+  <video class="bgv" src="assets/video/v_skypool.mp4" autoplay muted loop playsinline></video>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag reveal">Долина №1 · Sky Pool</div>
+    <h2 class="reveal d1">Бассейн <span class="grad">между небоскрёбами.</span></h2>
+    <p class="lead reveal d2">Прозрачный infinity-бассейн, переброшенный между крышами двух башен. Стеклянное дно, под тобой — сосны и гольф-поля. Подогрев — вторичным теплом серверов. Одна фотография отсюда = миллион в PR.</p>
+    <div class="chips reveal d3"><div class="chip">Плаваешь <b>над лесом</b></div><div class="chip">Тёплый <b>круглый год — бесплатно</b></div></div>
+  </div>
+  <div class="num">22 / 24</div>
+</section>
+
+<!-- 23 ZIPLINE -->
+<section class="slide" id="s23">
+  <video class="bgv" src="assets/video/v_zipline.mp4" autoplay muted loop playsinline></video>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag cy reveal">Долина №2 · Зиплайн</div>
+    <h2 class="reveal d1">С крыши башни — <span class="grad">к гольф-клубу.</span></h2>
+    <p class="lead reveal d2">Километровый зиплайн с крыши самой высокой башни над лесом и озером до клабхауса. Самый быстрый «лифт» кластера и обязательный пункт программы каждой делегации. Спустился — уже другой человек.</p>
+    <div class="chips reveal d3"><div class="chip">60 секунд <b>чистого полёта</b></div><div class="chip">Экшн-камера — <b>ролик в подарок</b></div></div>
+  </div>
+  <div class="num">23 / 24</div>
+</section>
+
+<!-- 24 ROBOT STREET + FINAL -->
+<section class="slide" id="s24">
+  <video class="bgv" src="assets/video/v_robostreet.mp4" autoplay muted loop playsinline></video>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag reveal">Долина №3 · Улица роботов + финал</div>
+    <h2 class="reveal d1">Город, который <span class="grad">обслуживают роботы.</span></h2>
+    <p class="lead reveal d2">Роботы-курьеры на своей полосе, робо-бариста в стеклянном киоске, гуманоид поливает клумбы. Каждый робот — продукт резидента: вся долина превращается в живую витрину hardware-контура.</p>
+    <div class="stats reveal d3">
+      <div class="stat"><div class="n" style="font-size:clamp(26px,3vw,44px)">Green Valley × ATOM</div><div class="l">Место, которое затмевает риски. Рейз открыт.</div></div>
+    </div>
+  </div>
+  <div class="num">24 / 24</div>
+</section>
+
+</main>
+<script>
+const slides=[...document.querySelectorAll('section.slide')];
+const dots=document.getElementById('dots');
+slides.forEach((s,i)=>{const a=document.createElement('a');a.href='#'+s.id;dots.appendChild(a);});
+const dotEls=[...dots.children];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('visible');
+    dotEls.forEach((d,i)=>d.classList.toggle('active',slides[i]===e.target));
+    const v=e.target.querySelector('video');if(v)v.play().catch(()=>{});}
+  else{const v=e.target.querySelector('video');if(v)v.pause();}
+})},{threshold:.55});
+slides.forEach(s=>io.observe(s));
+document.addEventListener('keydown',e=>{
+  const cur=slides.findIndex(s=>dotEls[slides.indexOf(s)].classList.contains('active'));
+  if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '){e.preventDefault();slides[Math.min(cur+1,slides.length-1)].scrollIntoView({behavior:'smooth'});}
+  if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();slides[Math.max(cur-1,0)].scrollIntoView({behavior:'smooth'});}
+});
+</script>
+</body>
+</html>
